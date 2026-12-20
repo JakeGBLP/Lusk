@@ -69,10 +69,13 @@ public class BoundingBoxModule extends LuskModule {
     protected void registration(SyntaxRegistry registry) {
         CondBoundingBoxOverlaps.register(registry);
 
+        ExprBoundingBoxBetween.register(registry);
         ExprBoundingBoxBlocks.register(registry);
         ExprBoundingBoxCenter.register(registry);
         ExprBoundingBoxCoordinates.register(registry);
+        ExprBoundingBoxCopy.register(registry);
         ExprBoundingBoxCorners.register(registry);
+        ExprBoundingBoxEmpty.register(registry);
         ExprBoundingBoxEntities.register(registry);
         ExprBoundingBoxMeasurements.register(registry);
         PropExprBoundingBox.register(registry);

@@ -91,6 +91,7 @@ public class BaseModule extends LuskModule {
         CondBlockStateIsPlaced.register(registry);
         CondCanBeWaterLogged.register(registry);
         CondCartesian.register(registry);
+        CondEquipmentSlotDisabledArmorStand.register(registry);
         CondFullBlock.register(registry);
         CondIsWaxed.register(registry);
         CondJukeboxPlaying.register(registry);
@@ -99,6 +100,7 @@ public class BaseModule extends LuskModule {
         CondWaterLogged.register(registry);
 
         EffApplyAttribute.register(registry);
+        EffArmadilloRoll.register(registry);
         EffBlockWaterLog.register(registry);
         EffCancelComposterRising.register(registry);
         EffCancelPlayEmptyEffect.register(registry);
@@ -107,12 +109,16 @@ public class BaseModule extends LuskModule {
         EffJukeboxPlay.register(registry);
         EffWax.register(registry);
 
+        EvtArmorStandManipulate.register(registry);
         EvtBlockIgnite.register(registry);
         EvtHopperInventorySearch.register(registry);
         EvtLecternPageChange.register(registry);
         EvtLoomPatternSelect.register(registry);
         SimpleEvents.register(registry);
 
+        ExprArmadilloState.register(registry);
+        ExprArmorStandDisabledSlots.register(registry);
+        ExprArmorStandRotations.register(registry);
         ExprAttributeModifier.register(registry);
         ExprAttributeSnapshot.register(registry);
         ExprBlockBlastResistance.register(registry);
@@ -124,6 +130,8 @@ public class BaseModule extends LuskModule {
         ExprEntityId.register(registry);
         ExprHopperSearchedBlock.register(registry);
         ExprJukeboxRecord.register(registry);
+        ExprMaxEnchantLevel.register(registry);
+        ExprMinEnchantLevel.register(registry);
         ExprNamespacedKeyFrom.register(registry);
         ExprNamespacedKeyOf.register(registry);
         ExprProtocolEntityReference.register(registry);

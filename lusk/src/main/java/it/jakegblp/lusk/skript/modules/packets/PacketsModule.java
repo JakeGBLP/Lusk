@@ -136,7 +136,14 @@ public class PacketsModule extends LuskModule {
         ExprEntityMetadataEntry.register(registry);
         ExprEntityMetadataEntries.register(registry);
         ExprEntityRemovePacketIds.register(registry);
+        ExprMovementPacketComponents.register(registry);
+        ExprPacketAttributes.register(registry);
+        ExprPacketEntityType.register(registry);
+        ExprPacketPosition.register(registry);
+        ExprPositionPacketComponents.register(registry);
+        ExprVelocityPacketComponents.register(registry);
         ExprPacketEquipment.register(registry);
+        ExprPacketHeadYaw.register(registry);
         ExprPlayerInfoUpdatePacketEntry.register(registry);
         ExprPacketPlayerInfos.register(registry);
         ExprPacketPlayerInfoUUIDs.register(registry);
