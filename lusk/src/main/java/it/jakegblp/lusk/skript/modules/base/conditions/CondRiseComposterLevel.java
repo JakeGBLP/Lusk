@@ -28,7 +28,7 @@ import org.skriptlang.skript.registration.SyntaxRegistry;
 public class CondRiseComposterLevel extends Condition {
 
     public static void register(SyntaxRegistry syntaxRegistry) {
-        Registrations.condition(CondCanBeWaterLogged.class, CondCanBeWaterLogged::new)
+        Registrations.condition(CondRiseComposterLevel.class, CondRiseComposterLevel::new)
                 .patterns("[the] composter level will be raised", "[the] composter level w(ill no|on')t be raised")
                 .register(syntaxRegistry);
     }
