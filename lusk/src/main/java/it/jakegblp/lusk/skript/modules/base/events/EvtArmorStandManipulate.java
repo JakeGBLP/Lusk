@@ -21,7 +21,7 @@ import java.util.Locale;
 public class EvtArmorStandManipulate extends SkriptEvent {
 
     public static void register(SyntaxRegistry syntaxRegistry) {
-        Registrations.event(EvtBlockIgnite.class, BlockIgniteEvent.class)
+        Registrations.event(EvtArmorStandManipulate.class, PlayerArmorStandManipulateEvent.class)
                 .patterns("armor[ |-]stand [%-*equipmentslots%] (:change|change:manipulate|:swap|:retrieve|:place)")
                 .name("Armor Stand Manipulate")
                 .description("""
