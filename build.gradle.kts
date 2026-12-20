@@ -5,13 +5,13 @@ plugins {
     java
     `maven-publish`
     id("xyz.jpenilla.run-paper") version "3.1.0"
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.21"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
     id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "it.jakegblp"
 version = "2.0.0-alpha1"
-var latestSkriptVersion = "2.16.2"
+var latestSkriptVersion = "2.17.2"
 var latestMinecraftVersion = "26.2"
 
 java {
@@ -19,10 +19,9 @@ java {
 }
 
 repositories {
+    maven("https://repo.papermc.io/repository/maven-public/")
     mavenCentral()
     maven("https://jitpack.io/")
-    maven("https://oss.sonatype.org/content/groups/public/")
-    maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.skriptlang.org/releases")
 }
 
@@ -37,15 +36,13 @@ dependencies {
     implementation("org.bstats:bstats-bukkit:3.0.2")
     compileOnly(project(":nms-core"))
     compileOnly("org.apache.commons:commons-text:1.15.0")
-    compileOnly("com.google.guava:guava:33.6.0-jre")
+    compileOnly("com.google.guava:guava:33.8.0-jre")
     compileOnly("com.github.SkriptLang:Skript:$latestSkriptVersion")
     implementation("org.jspecify:jspecify:1.0.0")
     compileOnly("io.netty:netty-all:4.2.13.Final")
     compileOnly("org.jetbrains:annotations:20.1.0")
     compileOnly("org.projectlombok:lombok:1.18.46")
     annotationProcessor("org.projectlombok:lombok:1.18.46")
-    testCompileOnly("org.projectlombok:lombok:1.18.46")
-    testAnnotationProcessor("org.projectlombok:lombok:1.18.46")
     paperweight.paperDevBundle("$latestMinecraftVersion.build.+")
 
 }
@@ -84,6 +81,9 @@ subprojects {
         isCanBeConsumed = false
         isCanBeResolved = true
         extendsFrom(configurations.compileOnly.get())
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named<Usage>(Usage.JAVA_API))
+        }
     }
 
     val versionRegex = Regex("""\d+\.\d+(?:\.\d+)?""")
@@ -111,11 +111,10 @@ subprojects {
     }
 
     repositories {
+        maven("https://repo.papermc.io/repository/maven-public/")
         mavenCentral()
         mavenLocal()
         maven("https://jitpack.io/")
-        maven("https://oss.sonatype.org/content/groups/public/")
-        maven("https://repo.papermc.io/repository/maven-public/")
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
         maven("https://libraries.minecraft.net")
     }
@@ -152,7 +151,7 @@ subprojects {
 
             }
         }
-        compileOnly("com.google.guava:guava:33.6.0-jre")
+        compileOnly("com.google.guava:guava:33.8.0-jre")
         compileOnly("org.apache.commons:commons-text:1.15.0")
         compileOnly("com.mojang:datafixerupper:8.0.16")
         compileOnly("io.netty:netty-all:4.2.9.Final")
@@ -161,8 +160,6 @@ subprojects {
         compileOnly("org.jetbrains:annotations:20.1.0")
         compileOnly("org.projectlombok:lombok:1.18.46")
         annotationProcessor("org.projectlombok:lombok:1.18.46")
-        testCompileOnly("org.projectlombok:lombok:1.18.46")
-        testAnnotationProcessor("org.projectlombok:lombok:1.18.46")
     }
 
     tasks.compileJava {
