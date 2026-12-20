@@ -1913,9 +1913,9 @@ public class AllVersions implements
     public void injectPlayer(Player player, JavaPlugin plugin) {
         var serverPlayer = ((CraftPlayer)player).getHandle();
         var pipeline = serverPlayer.connection.connection.channel.pipeline();
-        if (pipeline.get("packet_interceptor") != null) return;
+        if (pipeline.get("lusk_packet_interceptor") != null) return;
 
-        pipeline.addBefore("packet_handler", "packet_interceptor", new ChannelDuplexHandler() {
+        pipeline.addBefore("packet_handler", "lusk_packet_interceptor", new ChannelDuplexHandler() {
 
             private final PluginManager pluginManager = Bukkit.getPluginManager();
 
@@ -1961,7 +1961,7 @@ public class AllVersions implements
             @Override
             public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) throws Exception {
                 if (inactive(ctx)) {
-                    promise.setSuccess();
+                    promise.trySuccess();
                     return;
                 }
                 if (!(msg instanceof Packet<?> nmsPacket && nmsPacket.type().flow().equals(PacketFlow.CLIENTBOUND))) {
@@ -1969,7 +1969,7 @@ public class AllVersions implements
                     return;
                 }
                 if (inactive(ctx)) {
-                    promise.setSuccess();
+                    promise.trySuccess();
                     return;
                 }
 
@@ -1977,7 +1977,7 @@ public class AllVersions implements
                     PacketPreSendEvent pre = new PacketPreSendEvent(player, true);
                     pluginManager.callEvent(pre);
                     if (pre.isCancelled()) {
-                        promise.setSuccess();
+                        promise.trySuccess();
                         return;
                     }
                 }
