@@ -23,12 +23,15 @@ import org.skriptlang.skript.registration.SyntaxRegistry;
 @Since("1.2, 1.3 (Copy)")
 public class ExprBoundingBoxCopy extends SimpleExpression<BoundingBox> {
 
-
     public static void register(SyntaxRegistry syntaxRegistry) {
         Registrations.expression(ExprBoundingBoxCopy.class, ExprBoundingBoxCopy::new, BoundingBox.class)
                 .patterns("[a] [new [cloned|copied]|cloned|copied] bounding box from %boundingbox%")
                 .register(syntaxRegistry);
     }
+
+    private boolean empty;
+    private Expression<Object> objectExpression1;
+    private Expression<Object> objectExpression2 = null;
 
     @SuppressWarnings("unchecked")
     @Override
