@@ -225,10 +225,10 @@ public class BaseModule extends LuskModule {
                 .toString(attributeSnapshot -> Classes.toString(attributeSnapshot.getAttribute())
                         + " Attribute with base " + attributeSnapshot.getBase()
                         + " and modifiers " + Classes.toString(attributeSnapshot.getModifiers()))
-                .user("attribute ?modifiers?")
-                .name("Attribute - Modifier")
+                .user("attribute ?snapshots?")
+                .name("Attribute - Snapshot")
                 .changer(SimplePluralChanger.simpleListChanger(AttributeSnapshot.class, AttributeModifier.class, AttributeModifier[].class))
-                .description("Modifies the base value of an attribute by using certain operations. The resulting value after modification is capped by the attribute's minimum and maximum limits. \n\nModifiers have a namespaced identifiers to uniquely identify them."));
+                .description("Contains an attribute type, a base value, and modifiers for said attribute."));
 
         /*
         Mutability and cross-addon support: if another addon registers the immutable object as a classinfo,
@@ -422,8 +422,8 @@ public class BaseModule extends LuskModule {
                 .since("2.0.0"));
 
         if (Classes.getExactClassInfo(Armadillo.State.class) == null) {
-            EnumClassInfoWrapper<Armadillo.State> ARMOR_STAND_INTERACTION_ENUM = new EnumClassInfoWrapper<>(Armadillo.State.class);
-            Classes.registerClass(ARMOR_STAND_INTERACTION_ENUM.getClassInfo("armadillostate")
+            EnumClassInfoWrapper<Armadillo.State> ARMADILLO_STATE_ENUM = new EnumClassInfoWrapper<>(Armadillo.State.class);
+            Classes.registerClass(ARMADILLO_STATE_ENUM.getClassInfo("armadillostate")
                     .user("armadillo ?states?")
                     .name("Armadillo State")
                     .description("All the Armadillo States.") // add example
@@ -432,11 +432,11 @@ public class BaseModule extends LuskModule {
         }
 
         if (Classes.getExactClassInfo(Rotations.class) == null) {
-            Classes.registerClass(new SimpleClassInfo<>(Rotations.class, "rotation")
+            Classes.registerClass(new SimpleClassInfo<>(Rotations.class, "axesrotation")
                     .toString(rotation -> "rotation with x: " + rotation.x() + " y: " + rotation.y() + " z: " + rotation.z())
-                    .user("rotations?")
+                    .user("ax(i|e)s ?rotations?")
                     .name("Rotation")
-                    .description("An immutable object that stores rotations in degrees for all axis.")
+                    .description("An immutable object that stores rotations in degrees for all three axes.")
                     .since("2.0.0")
                     .serializer(new Serializer<>() {
                         @Override
@@ -471,15 +471,13 @@ public class BaseModule extends LuskModule {
                     return false;
                 }
                     })
-                    .property(Property.WXYZ, "The X, Y, or Z component of the euler angle.", addon, new RotationsWXYZHandler()));
+                    .property(Property.WXYZ, "The X, Y, or Z component of the axes rotation.", addon, new RotationsWXYZHandler()));
             increaseClassInfoCount(1);
         }
         if (!Converters.exactConverterExists(EulerAngle.class, Rotations.class))
             Converters.registerConverter(EulerAngle.class, Rotations.class, eulerAngle -> Rotations.ofDegrees(Math.toDegrees(eulerAngle.getX()), Math.toDegrees(eulerAngle.getY()), Math.toDegrees(eulerAngle.getZ())));
         if (!Converters.exactConverterExists(Rotations.class, EulerAngle.class))
             Converters.registerConverter(Rotations.class, EulerAngle.class, rotations -> new EulerAngle(Math.toRadians(rotations.x()), Math.toRadians(rotations.y()), Math.toRadians(rotations.z())));
-        if (!Converters.exactConverterExists(Rotations.class, Vector.class))
-            Converters.registerConverter(BlockFace.class, Vector.class, BlockFace::getDirection);
         if (!Converters.exactConverterExists(BlockFace.class, Vector.class))
             Converters.registerConverter(BlockFace.class, Vector.class, BlockFace::getDirection);
         if (!Converters.exactConverterExists(Block.class, BlockData.class))
@@ -494,7 +492,7 @@ public class BaseModule extends LuskModule {
             Converters.registerConverter(ItemStack.class, BlockData.class, item -> item.getItemMeta() instanceof BlockDataMeta meta ? meta.getBlockData(item.getType()) : null, Converter.NO_RIGHT_CHAINING);
         if (!Converters.exactConverterExists(ItemStack.class, BlockState.class))
             Converters.registerConverter(ItemStack.class, BlockState.class, item -> item.getItemMeta() instanceof BlockStateMeta meta ? meta.getBlockState() : null, Converter.NO_RIGHT_CHAINING);
-        if (!Converters.exactConverterExists(ItemStack.class, BlockState.class))
+        if (!Converters.exactConverterExists(ItemStack.class, Block.class))
             Converters.registerConverter(ItemStack.class, Block.class, item -> item.getItemMeta() instanceof BlockStateMeta meta ? meta.getBlockState().getBlock() : null, Converter.NO_RIGHT_CHAINING);
         Converters.registerConverter(Block.class, BlockDataHolder.class, BlockDataHolder::block, Converter.NO_RIGHT_CHAINING);
         Converters.registerConverter(BlockState.class, BlockDataHolder.class, BlockDataHolder::blockState, Converter.NO_RIGHT_CHAINING);
